@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SH SENSY FF v6.0 — Pro AI Sensitivity, Gyro, HUD Studio &amp; Backup</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 25, 43, 0.9);
+      --surface-2: rgba(26, 37, 63, 0.94);
+      --surface-3: rgba(36, 51, 86, 0.9);
+      --primary: #ff3b5c;
+      --primary-2: #ff7a45;
+      --cyan: #00f0ff;
+      --gold: #ffb800;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.22);
+      --glow-red: 0 0 24px rgba(255, 59, 92, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 59, 92, 0.22), transparent 38%),
+        radial-gradient(circle at 90% 15%, rgba(0, 240, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255, 184, 0, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 52px;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top Brand Banner */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 59, 92, 0.22), rgba(17, 25, 43, 0.92) 45%, rgba(0, 240, 255, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--glow-red);
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+
+    .version-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 184, 0, 0.14);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--primary-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    /* Cloud Sync Bar */
+    .cloud-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cloud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 184, 0, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+    }
+
+    .cloud-status.online {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .cloud-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sync {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Quick Preset Chips */
+    .presets-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+    }
+
+    .mini-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    /* Main Form Card */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .group-divider {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .group-divider:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Gyro Toggle Row */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-label-group strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .toggle-label-group span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-round {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #334155;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider-round:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider-round {
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+    }
+
+    input:checked + .slider-round:before {
+      transform: translateX(20px);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--glow-red);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-reset {
+      background: var(--surface-3);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Output Box */
+    .result-box {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .result-top h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chip {
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-share {
+      background: rgba(255, 184, 0, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+    }
+
+    .btn-png {
+      background: rgba(255, 59, 92, 0.18);
+      color: #ff8fa3;
+      border: 1px solid rgba(255, 59, 92, 0.38);
+    }
+
+    /* Sensitivity Cards + Bars */
+    .sensi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .sensi-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .sensi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .sensi-name {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sensi-num {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Gyroscope Sensitivity Box */
+    .gyro-box {
+      display: none;
+      margin-top: 14px;
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.1), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .gyro-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gyro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gyro-pill {
+      background: rgba(8, 13, 25, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .gyro-pill span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .gyro-pill strong {
+      font-size: 17px;
+      color: #34d399;
+      font-weight: 900;
+    }
+
+    /* Weapon-Wise Recoil & Drag Guide */
+    .weapon-box {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 122, 69, 0.32);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .weapon-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .weapon-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .weapon-tab.active {
+      background: rgba(255, 59, 92, 0.22);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .weapon-detail {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .weapon-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .w-badge {
+      background: rgba(255, 184, 0, 0.14);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Fire Button & Interactive Drag-and-Drop HUD Canvas */
+    .hud-box {
+      margin-top: 14px;
+      background: linear-gradient(150deg, rgba(255, 184, 0, 0.1), rgba(255, 59, 92, 0.08));
+      border: 1px solid rgba(255, 184, 0, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .hud-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hud-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .btn-hud-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Custom HUD Presets Row */
+    .hud-preset-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-hud-preset {
+      background: rgba(8, 13, 25, 0.8);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 184, 0, 0.25);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-hud-preset:hover, .btn-hud-preset.active {
+      background: rgba(255, 184, 0, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hud-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .fire-meter {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fire-orb {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff8fa3, var(--primary) 65%, #881337);
+      border: 2px solid #fff;
+      box-shadow: 0 0 14px rgba(255, 59, 92, 0.75);
+      transition: all 0.25s ease;
+    }
+
+    .hud-info {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .hud-info strong {
+      color: var(--gold);
+    }
+
+    /* HUD Sliders (Size & Opacity) */
+    .hud-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(8, 13, 25, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .slider-item label span {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* HUD Code Box */
+    .hud-code-panel {
+      margin-top: 8px;
+      background: rgba(8, 13, 25, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .hud-code-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hud-code-controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+    }
+
+    .hud-code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      font-size: 11px !important;
+      padding: 8px 10px !important;
+      color: var(--gold) !important;
+      background: rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .btn-code-copy {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      border-radius: 9px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-code-apply {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 9px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hud-screen {
+      position: relative;
+      height: 195px;
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #0b111e;
+      background-size: 20px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin-top: 10px;
+      touch-action: none;
+    }
+
+    .hud-screen-header {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hud-coord-pill {
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    .hud-btn-token {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 3;
+      transition: box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .hud-btn-token.dragging {
+      cursor: grabbing;
+      transform: scale(1.12);
+      z-index: 10;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.85) !important;
+    }
+
+    .token-fire {
+      background: rgba(255, 59, 92, 0.9);
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px rgba(255, 59, 92, 0.7);
+    }
+
+    .token-glool {
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 240, 255, 0.25);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .token-jump {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 184, 0, 0.25);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .token-crouch {
+      width: 30px;
+      height: 30px;
+      background: rgba(16, 185, 129, 0.25);
+      border: 1.5px solid #34d399;
+      color: #34d399;
+    }
+
+    .hud-tip-banner {
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    /* Share Link & Export Card Box */
+    .share-card-box {
+      margin-top: 14px;
+      background: rgba(12, 18, 32, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .share-link-preview {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .share-link-input {
+      font-size: 12px !important;
+      padding: 9px 11px !important;
+      color: var(--cyan) !important;
+      background: rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .summary-visual-card {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #121b31, #0a0f1d);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .summary-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-brand {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--primary-2);
+      letter-spacing: 0.5px;
+    }
+
+    .summary-device {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .summary-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .summary-stat-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .summary-stat-pill span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .summary-stat-pill strong {
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .ai-advice {
+      margin-top: 12px;
+      background: rgba(255, 59, 92, 0.12);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+
+    /* Saved Profiles + JSON Backup/Restore */
+    .backup-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-backup {
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+
+    .saved-meta {
+      font-size: 12.5px;
+    }
+
+    .saved-meta strong {
+      display: block;
+      color: #fff;
+    }
+
+    .saved-meta span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-load {
+      background: rgba(0, 240, 255, 0.18);
+      color: var(--cyan);
+    }
+
+    .btn-del {
+      background: rgba(255, 59, 92, 0.18);
+      color: #ff758f;
+    }
+
+    .empty-state {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #04130d;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div class="hero">
+      <div class="hero-top">
+        <span class="brand-pill">⚡ SH SENSY FF</span>
+        <span class="version-tag">PRO STUDIO v6.0</span>
+      </div>
+      <h1>SH SENSY FF</h1>
+      <p>AI সেন্সিটিভিটি, Gyroscope, Weapon Recoil Guide, Custom HUD Studio, Cloud Sync ও JSON Backup।</p>
+    </div>
+
+    <!-- Firebase Cloud Sync Box -->
+    <div class="cloud-card">
+      <div class="label-row">
+        <span class="section-title">☁️ Firebase Cloud Sync</span>
+        <span class="cloud-status" id="cloudStatusBadge">● Local / Demo Mode</span>
+      </div>
+      <div class="mini-note">নিজের Sync ID দিলে অন্য ফোন বা ব্রাউজার থেকে প্রোফাইল ও HUD সিঙ্ক করা যাবে।</div>
+      <div class="cloud-row">
+        <input type="text" id="syncIdInput" placeholder="Sync ID (যেমন: SADI_FF_01)" value="SH_DEFAULT_SYNC" />
+        <button class="btn-sync" id="btnCloudSync" onclick="syncFromCloud()">↻ Sync Now</button>
+      </div>
+    </div>
+
+    <!-- Quick Presets -->
+    <div class="presets-card">
+      <div class="label-row">
+        <span class="section-title">Quick AI Presets</span>
+        <span class="mini-note">এক ট্যাপে লোড কর</span>
+      </div>
+      <div class="preset-grid">
+        <button class="preset-btn" onclick="applyPreset('lagfix', this)">🧊 Low-RAM Lag Fix</button>
+        <button class="preset-btn" onclick="applyPreset('headshot', this)">🎯 Pro One-Tap</button>
+        <button class="preset-btn" onclick="applyPreset('rush', this)">⚡ Fast Movement</button>
+        <button class="preset-btn" onclick="applyPreset('classic', this)">🕹️ 2018 Old School</button>
+      </div>
+    </div>
+
+    <!-- Main Generator Form -->
+    <div class="card">
+      <div class="group-divider">১. ডিভাইস ও সেন্সিটিভিটি ইনপুট</div>
+
+      <div class="form-group">
+        <label for="deviceModel">ফোনের নাম / মডেল (ঐচ্ছিক)</label>
+        <input type="text" id="deviceModel" placeholder="যেমন: Samsung Galaxy A16, iPhone, Redmi" />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="ram">RAM</label>
+          <select id="ram">
+            <option value="3">3 GB RAM</option>
+            <option value="4">4 GB RAM</option>
+            <option value="6" selected>6 GB RAM</option>
+            <option value="8">8 GB RAM</option>
+            <option value="12">12+ GB RAM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="hz">Refresh Rate</label>
+          <select id="hz">
+            <option value="60">60 Hz</option>
+            <option value="90" selected>90 Hz</option>
+            <option value="120">120 Hz</option>
+            <option value="144">144 Hz</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="dpi">DPI (ডিফল্ট ~360–411)</label>
+          <input type="number" id="dpi" value="411" min="250" max="1000" />
+        </div>
+
+        <div class="form-group">
+          <label for="style">Playstyle</label>
+          <select id="style">
+            <option value="headshot" selected>One-Tap Headshot</option>
+            <option value="rush">Fast Rush / Movement</option>
+            <option value="balanced">Balanced Control</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Gyroscope Option -->
+      <div class="toggle-row">
+        <div class="toggle-label-group">
+          <strong>🧭 Gyroscope Sensitivity</strong>
+          <span>ফোন কাত করে এম ও রিকয়েল কন্ট্রোল করার সেটিং</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="gyroToggle" checked onchange="toggleGyroDisplay()" />
+          <span class="slider-round"></span>
+        </label>
+      </div>
+
+      <div class="group-divider">২. ফায়ার বাটন ও HUD ক্যালকুলেটর</div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="screenSize">Screen Size</label>
+          <select id="screenSize">
+            <option value="small">Compact (&lt; 6.2")</option>
+            <option value="medium" selected>Standard (6.2" – 6.6")</option>
+            <option value="large">Large (6.7"+)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="claw">Finger Claw</label>
+          <select id="claw">
+            <option value="2" selected>2-Finger (Thumb)</option>
+            <option value="3">3-Finger Claw</option>
+            <option value="4">4-Finger Claw</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="generateSHSensy()">🚀 Generate SH SENSY FF Setup</button>
+        <button class="btn-reset" onclick="resetForm()" title="Reset">↺</button>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card result-box" id="resultBox">
+      <div class="result-top">
+        <h2 id="resultTitle">SH SENSY FF Output</h2>
+        <div class="btn-group">
+          <button class="btn-chip btn-save" onclick="saveProfile()">☁️ Save</button>
+          <button class="btn-chip btn-share" onclick="generateShareLink()">🔗 Share Link</button>
+          <button class="btn-chip btn-png" onclick="exportSummaryPng()">🖼️ Export PNG</button>
+          <button class="btn-chip" onclick="copyAllSetup()">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="sensi-grid" id="sensiGrid"></div>
+
+      <!-- Gyroscope Sensitivity Output -->
+      <div class="gyro-box" id="gyroBox">
+        <div class="gyro-title">
+          <span>🧭 Gyroscope Sensitivity (Always On / Scope)</span>
+          <span style="font-size: 10.5px; color: var(--muted);">AI Calibrated</span>
+        </div>
+        <div class="gyro-grid" id="gyroGrid"></div>
+      </div>
+
+      <!-- Weapon-Wise Recoil & Drag Guide -->
+      <div class="weapon-box">
+        <div class="label-row" style="margin-bottom: 8px;">
+          <span class="section-title" style="color: var(--primary-2);">🔫 Weapon Recoil &amp; Drag Guide</span>
+          <span class="mini-note">গান সিলেক্ট কর</span>
+        </div>
+        <div class="weapon-tabs">
+          <button class="weapon-tab active" onclick="selectWeapon('deagle', this)">Desert Eagle</button>
+          <button class="weapon-tab" onclick="selectWeapon('m1887', this)">M1887 / SG</button>
+          <button class="weapon-tab" onclick="selectWeapon('smg', this)">MP40 / UMP</button>
+          <button class="weapon-tab" onclick="selectWeapon('ar', this)">AK / Woodpecker</button>
+        </div>
+        <div class="weapon-detail" id="weaponDetail"></div>
+      </div>
+
+      <!-- Fire Button & Interactive Drag-and-Drop HUD Section -->
+      <div class="hud-box">
+        <div class="hud-toolbar">
+          <span class="hud-box-title">🎮 Custom HUD Studio</span>
+          <button class="btn-hud-reset" onclick="resetHudLayout()">↺ Reset HUD</button>
+        </div>
+
+        <!-- One-Tap Claw HUD Presets -->
+        <div class="hud-preset-bar">
+          <button class="btn-hud-preset" id="hudPreset2" onclick="applyClawHudPreset('2', this)">👍 2-Finger HUD</button>
+          <button class="btn-hud-preset" id="hudPreset3" onclick="applyClawHudPreset('3', this)">🤟 3-Finger Claw</button>
+          <button class="btn-hud-preset" id="hudPreset4" onclick="applyClawHudPreset('4', this)">🖖 4-Finger Pro</button>
+        </div>
+
+        <div class="hud-summary">
+          <div class="fire-meter">
+            <div class="fire-orb" id="fireOrb" style="width: 36px; height: 36px;"></div>
+          </div>
+          <div class="hud-info">
+            <div>Fire Button Size: <strong id="hudSizeText">46%</strong></div>
+            <div>Button Opacity: <strong id="hudOpacityText">85%</strong></div>
+            <div>Claw Grip: <strong id="hudClawText">2-Finger</strong></div>
+          </div>
+        </div>
+
+        <!-- Live Fire Size & Button Opacity Sliders -->
+        <div class="hud-sliders">
+          <div class="slider-item">
+            <label for="fireSizeSlider">Fire Size <span id="fireSliderVal">46%</span></label>
+            <input type="range" id="fireSizeSlider" min="36" max="65" value="46" oninput="onFireSizeSlide(this.value)" />
+          </div>
+          <div class="slider-item">
+            <label for="hudOpacitySlider">Opacity <span id="opacitySliderVal">85%</span></label>
+            <input type="range" id="hudOpacitySlider" min="25" max="100" value="85" oninput="onHudOpacitySlide(this.value)" />
+          </div>
+        </div>
+
+        <!-- HUD Code Generator & Importer -->
+        <div class="hud-code-panel">
+          <div class="hud-code-label">
+            <span>🔑 বানানো HUD Code (Copy বা Paste করে Apply কর)</span>
+          </div>
+          <div class="hud-code-controls">
+            <input
+              type="text"
+              class="hud-code-input"
+              id="hudCodeField"
+              placeholder="SHHUD-2F-46-O85-F81x66-W10x68-J66x45-C68x72"
+            />
+            <button class="btn-code-copy" onclick="copyHudCode()">Copy Code</button>
+            <button class="btn-code-apply" onclick="applyHudCode()">Apply Code</button>
+          </div>
+        </div>
+
+        <div class="hud-screen" id="hudScreen">
+          <div class="hud-screen-header">
+            <span>আঙুল দিয়ে বাটন টেনে পজিশন ঠিক কর</span>
+            <span class="hud-coord-pill" id="coordReadout">FIRE: 81%, 66%</span>
+          </div>
+
+          <div class="hud-btn-token token-glool" data-key="glool" id="token-glool">WALL</div>
+          <div class="hud-btn-token token-jump" data-key="jump" id="token-jump">JUMP</div>
+          <div class="hud-btn-token token-crouch" data-key="crouch" id="token-crouch">SIT</div>
+          <div class="hud-btn-token token-fire" data-key="fire" id="token-fire">FIRE</div>
+        </div>
+
+        <div class="hud-tip-banner" id="hudTipBanner">
+          HUD Tip: বাটন টেনে পজিশন বদলালে বা স্লাইডার ঘুরালে HUD Code অটো আপডেট হবে।
+        </div>
+      </div>
+
+      <!-- Shareable Link & Summary Card Preview -->
+      <div class="share-card-box">
+        <div class="label-row" style="margin-bottom: 4px;">
+          <span class="section-title">🔗 Shareable Link &amp; Summary Card</span>
+          <span class="mini-note">লিংক বা PNG কার্ড শেয়ার কর</span>
+        </div>
+
+        <div class="share-link-preview">
+          <input type="text" class="share-link-input" id="shareLinkField" readonly placeholder="Share Link তৈরি করতে 'Share Link' চাপ..." />
+          <button class="btn-chip" onclick="copyShareLinkField()">Copy Link</button>
+        </div>
+
+        <div class="summary-visual-card" id="summaryCardPreview">
+          <div class="summary-visual-top">
+            <span class="summary-brand">⚡ SH SENSY FF</span>
+            <span class="summary-device" id="cardDeviceLabel">SH Custom Device</span>
+          </div>
+          <div class="summary-mini-stats" id="cardMiniStats"></div>
+        </div>
+      </div>
+
+      <div class="ai-advice" id="aiAdvice"></div>
+    </div>
+
+    <!-- Saved Profiles + JSON Backup/Restore Card -->
+    <div class="card">
+      <div class="label-row">
+        <span class="section-title">Saved Profiles &amp; JSON Backup</span>
+        <span class="mini-note" id="savedCount">0 saved</span>
+      </div>
+
+      <div class="backup-bar">
+        <button class="btn-backup" onclick="exportBackupJson()">⬇️ Export Backup (.json)</button>
+        <button class="btn-backup" onclick="document.getElementById('backupFileInput').click()">⬆️ Restore Backup</button>
+        <input type="file" id="backupFileInput" accept=".json" style="display: none;" onchange="importBackupJson(event)" />
+      </div>
+
+      <div class="saved-list" id="savedList">
+        <div class="empty-state">এখনো কোনো প্রোফাইল সেভ করা হয়নি। জেনারেট করে "Save" চাপ।</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <!-- Firebase Realtime Database (Modular CDN) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      remove,
+      child
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      firebaseConfig.databaseURL &&
+      !firebaseConfig.databaseURL.startsWith("YOUR_");
+
+    let db = null;
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        const badge = document.getElementById("cloudStatusBadge");
+        badge.textContent = "● Cloud Connected";
+        badge.classList.add("online");
+      } catch (err) {
+        console.warn("Firebase init error:", err);
+      }
+    }
+
+    function getSanitizedSyncId() {
+      const raw = (document.getElementById("syncIdInput")?.value || "SH_DEFAULT_SYNC").trim();
+      const clean = raw.replace(/[^a-zA-Z0-9_-]/g, "_");
+      return clean || "SH_DEFAULT_SYNC";
+    }
+
+    window.pushProfileToCloud = async function (profileObj) {
+      if (!db) return false;
+      const syncId = getSanitizedSyncId();
+      await set(ref(db, `sh_sensy_ff/${syncId}/profiles/${profileObj.id}`), profileObj);
+      return true;
+    };
+
+    window.deleteProfileFromCloud = async function (profileId) {
+      if (!db) return false;
+      const syncId = getSanitizedSyncId();
+      await remove(ref(db, `sh_sensy_ff/${syncId}/profiles/${profileId}`));
+      return true;
+    };
+
+    window.syncFromCloud = async function () {
+      const syncId = getSanitizedSyncId();
+      if (!db) {
+        window.renderSavedProfiles();
+        window.showToast(`Local Sync Ready (${syncId})`);
+        return;
+      }
+
+      try {
+        const snap = await get(child(ref(db), `sh_sensy_ff/${syncId}/profiles`));
+        if (snap.exists()) {
+          const val = snap.val();
+          const cloudProfiles = Object.values(val).sort((a, b) => (b.id || 0) - (a.id || 0));
+          window.mergeCloudProfiles(cloudProfiles);
+          window.showToast(`Synced ${cloudProfiles.length} profiles from Cloud!`);
+        } else {
+          window.showToast(`No cloud profiles under "${syncId}" yet.`);
+        }
+      } catch (err) {
+        console.error(err);
+        window.showToast("Cloud sync failed — check rules/config");
+      }
+    };
+
+    if (isFirebaseConfigured) {
+      window.syncFromCloud();
+    }
+  </script>
+
+  <script>
+    const STORAGE_KEY = "sh_sensy_ff_profiles_v1";
+    const HUD_STORAGE_KEY = "sh_sensy_ff_hud_layout_v2";
+
+    const DEFAULT_HUD = {
+      glool: { xPct: 10, yPct: 68 },
+      jump: { xPct: 66, yPct: 45 },
+      crouch: { xPct: 68, yPct: 72 },
+      fire: { xPct: 81, yPct: 66 },
+      opacity: 85
+    };
+
+    const CLAW_HUD_PRESETS = {
+      "2": {
+        glool: { xPct: 10, yPct: 68 },
+        jump: { xPct: 66, yPct: 45 },
+        crouch: { xPct: 68, yPct: 72 },
+        fire: { xPct: 81, yPct: 66 }
+      },
+      "3": {
+        glool: { xPct: 12, yPct: 24 },
+        jump: { xPct: 68, yPct: 46 },
+        crouch: { xPct: 68, yPct: 72 },
+        fire: { xPct: 82, yPct: 65 }
+      },
+      "4": {
+        glool: { xPct: 11, yPct: 22 },
+        jump: { xPct: 78, yPct: 24 },
+        crouch: { xPct: 65, yPct: 68 },
+        fire: { xPct: 81, yPct: 66 }
+      }
+    };
+
+    const WEAPON_GUIDES = {
+      deagle: {
+        name: "Desert Eagle (One-Tap)",
+        dragType: "J-Drag / Straight Fast",
+        aimZone: "Chest / Neck Level",
+        tip: "ফায়ার বাটন হালকা নিচে নামিয়ে দ্রুত সোজা উপরে টান (J-Drag)। প্রতি শটের পর ০.৪ সেকেন্ড গ্যাপ দাও যাতে রিকয়েল রিসেট হয়।"
+      },
+      m1887: {
+        name: "M1887 / M1014 Shotgun",
+        dragType: "Rotation Drag",
+        aimZone: "White Aim Below Feet / Chest",
+        tip: "ক্লোজ রেঞ্জে এম লাল না করে সাদা রেখে ফায়ার বাটন ঘুরিয়ে (Rotation) উপরে টান। শট মিস হলে সাথে সাথে গ্লু ওয়াল বসাও।"
+      },
+      smg: {
+        name: "MP40 / UMP / Thompson",
+        dragType: "Smooth Steady Up-Drag",
+        aimZone: "Upper Chest",
+        tip: "টানা স্প্রে না করে ৫-৭ বুলেট ফায়ার করে আঙুল সামান্য স্থির রাখ। Red Dot ও General হাই থাকলে হেড লক দ্রুত হবে।"
+      },
+      ar: {
+        name: "Woodpecker / AC80 / AK",
+        dragType: "Tap-Tap Micro Drag",
+        aimZone: "Shoulder / Collarbone",
+        tip: "মিড ও লং রেঞ্জে একসাথে ২টি করে ট্যাপ ফায়ার কর এবং ফায়ার বাটন খুব অল্প পরিমাণে উপরে টান।"
+      }
+    };
+
+    let hudLayout = loadHudLayout();
+    let currentData = null;
+    let activeDrag = null;
+    let selectedWeaponKey = "deagle";
+
+    function clamp(val, min = 0, max = 200) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    function getCurrentFireSize() {
+      return currentData ? currentData.fireSize : Number(document.getElementById("fireSizeSlider")?.value || 46);
+    }
+
+    function getCurrentOpacity() {
+      return clamp(hudLayout.opacity ?? 85, 25, 100);
+    }
+
+    function buildHudCode() {
+      const claw = currentData ? currentData.claw : document.getElementById("claw").value;
+      const fireSize = getCurrentFireSize();
+      const op = getCurrentOpacity();
+      const f = hudLayout.fire || DEFAULT_HUD.fire;
+      const w = hudLayout.glool || DEFAULT_HUD.glool;
+      const j = hudLayout.jump || DEFAULT_HUD.jump;
+      const c = hudLayout.crouch || DEFAULT_HUD.crouch;
+
+      return `SHHUD-${claw}F-${fireSize}-O${op}-F${f.xPct}x${f.yPct}-W${w.xPct}x${w.yPct}-J${j.xPct}x${j.yPct}-C${c.xPct}x${c.yPct}`;
+    }
+
+    function refreshHudCodeInput() {
+      const field = document.getElementById("hudCodeField");
+      if (field) {
+        field.value = buildHudCode();
+      }
+    }
+
+    function copyHudCode() {
+      const code = buildHudCode();
+      const field = document.getElementById("hudCodeField");
+      if (field) field.value = code;
+      navigator.clipboard?.writeText(code);
+      showToast("HUD Code Copied!");
+    }
+
+    function applyHudCode() {
+      const field = document.getElementById("hudCodeField");
+      const raw = (field?.value || "").trim().toUpperCase();
+
+      // Supports both v6.0 (with Opacity -O85-) and v5.2 (without Opacity)
+      const matchNew = raw.match(
+        /^SHHUD-([234])F-(\d{2,3})-O(\d{2,3})-F(\d{1,3})X(\d{1,3})-W(\d{1,3})X(\d{1,3})-J(\d{1,3})X(\d{1,3})-C(\d{1,3})X(\d{1,3})$/
+      );
+      const matchLegacy = raw.match(
+        /^SHHUD-([234])F-(\d{2,3})-F(\d{1,3})X(\d{1,3})-W(\d{1,3})X(\d{1,3})-J(\d{1,3})X(\d{1,3})-C(\d{1,3})X(\d{1,3})$/
+      );
+
+      if (!matchNew && !matchLegacy) {
+        showToast("Invalid HUD Code format!");
+        return;
+      }
+
+      let clawVal, fireSzVal, opVal, fx, fy, wx, wy, jx, jy, cx, cy;
+      if (matchNew) {
+        [, clawVal, fireSzVal, opVal, fx, fy, wx, wy, jx, jy, cx, cy] = matchNew;
+      } else {
+        [, clawVal, fireSzVal, fx, fy, wx, wy, jx, jy, cx, cy] = matchLegacy;
+        opVal = "85";
+      }
+
+      const clampedFireSize = clamp(Number(fireSzVal), 36, 65);
+      const clampedOpacity = clamp(Number(opVal), 25, 100);
+
+      document.getElementById("claw").value = clawVal;
+      hudLayout = {
+        fire: { xPct: clamp(Number(fx), 0, 95), yPct: clamp(Number(fy), 10, 90) },
+        glool: { xPct: clamp(Number(wx), 0, 95), yPct: clamp(Number(wy), 10, 90) },
+        jump: { xPct: clamp(Number(jx), 0, 95), yPct: clamp(Number(jy), 10, 90) },
+        crouch: { xPct: clamp(Number(cx), 0, 95), yPct: clamp(Number(cy), 10, 90) },
+        opacity: clampedOpacity
+      };
+      saveHudLayout();
+
+      if (currentData) {
+        currentData.claw = clawVal;
+        currentData.fireSize = clampedFireSize;
+        renderCurrentData();
+      } else {
+        syncFireAndOpacityUI(clampedFireSize, clampedOpacity, clawVal);
+      }
+
+      applyHudPositions();
+      refreshHudCodeInput();
+      document.getElementById("hudTipBanner").textContent =
+        `✅ HUD Code Applied (${clawVal}-Finger, Fire ${clampedFireSize}%, Opacity ${clampedOpacity}%)।`;
+      showToast("HUD Code Applied!");
+    }
+
+    function syncFireAndOpacityUI(fireSize, opacityVal, clawVal) {
+      const orbPx = Math.round(24 + (fireSize - 35) * 0.72);
+      const orb = document.getElementById("fireOrb");
+      orb.style.width = `${orbPx}px`;
+      orb.style.height = `${orbPx}px`;
+
+      const tokenPx = Math.round(32 + (fireSize - 35) * 0.55);
+      const fireToken = document.getElementById("token-fire");
+      fireToken.style.width = `${tokenPx}px`;
+      fireToken.style.height = `${tokenPx}px`;
+
+      document.getElementById("hudSizeText").textContent = `${fireSize}%`;
+      document.getElementById("hudOpacityText").textContent = `${opacityVal}%`;
+      document.getElementById("hudClawText").textContent = `${clawVal}-Finger`;
+
+      document.getElementById("fireSizeSlider").value = fireSize;
+      document.getElementById("fireSliderVal").textContent = `${fireSize}%`;
+      document.getElementById("hudOpacitySlider").value = opacityVal;
+      document.getElementById("opacitySliderVal").textContent = `${opacityVal}%`;
+
+      document.querySelectorAll(".hud-btn-token").forEach(el => {
+        el.style.opacity = (opacityVal / 100).toFixed(2);
+      });
+    }
+
+    function onFireSizeSlide(val) {
+      const sz = clamp(Number(val), 36, 65);
+      if (currentData) {
+        currentData.fireSize = sz;
+      }
+      const clawVal = currentData ? currentData.claw : document.getElementById("claw").value;
+      syncFireAndOpacityUI(sz, getCurrentOpacity(), clawVal);
+      applyHudPositions();
+      refreshHudCodeInput();
+      if (currentData) renderSummaryPreview();
+    }
+
+    function onHudOpacitySlide(val) {
+      const op = clamp(Number(val), 25, 100);
+      hudLayout.opacity = op;
+      saveHudLayout();
+      const clawVal = currentData ? currentData.claw : document.getElementById("claw").value;
+      syncFireAndOpacityUI(getCurrentFireSize(), op, clawVal);
+    }
+
+    function applyClawHudPreset(clawType, btnEl) {
+      document.querySelectorAll(".btn-hud-preset").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const preset = CLAW_HUD_PRESETS[clawType] || CLAW_HUD_PRESETS["2"];
+      hudLayout = {
+        ...JSON.parse(JSON.stringify(preset)),
+        opacity: getCurrentOpacity()
+      };
+      document.getElementById("claw").value = clawType;
+      if (currentData) {
+        currentData.claw = clawType;
+      }
+      saveHudLayout();
+      syncFireAndOpacityUI(getCurrentFireSize(), getCurrentOpacity(), clawType);
+      applyHudPositions();
+      if (currentData) renderSummaryPreview();
+
+      document.getElementById("hudTipBanner").textContent =
+        `🎮 ${clawType}-Finger Claw HUD লেআউট লোড হয়েছে এবং HUD Code আপডেট হয়েছে।`;
+      showToast(`${clawType}-Finger HUD Applied!`);
+    }
+
+    function loadHudLayout() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(HUD_STORAGE_KEY) || "null");
+        return saved ? { ...DEFAULT_HUD, ...saved } : { ...DEFAULT_HUD };
+      } catch {
+        return { ...DEFAULT_HUD };
+      }
+    }
+
+    function saveHudLayout() {
+      localStorage.setItem(HUD_STORAGE_KEY, JSON.stringify(hudLayout));
+      refreshHudCodeInput();
+    }
+
+    function resetHudLayout() {
+      hudLayout = JSON.parse(JSON.stringify(DEFAULT_HUD));
+      saveHudLayout();
+      const clawVal = currentData ? currentData.claw : document.getElementById("claw").value;
+      syncFireAndOpacityUI(getCurrentFireSize(), hudLayout.opacity, clawVal);
+      applyHudPositions();
+      document.querySelectorAll(".btn-hud-preset").forEach(b => b.classList.remove("active"));
+      document.getElementById("hudTipBanner").textContent =
+        "↺ HUD Layout ও Opacity ডিফল্ট পজিশনে রিসেট করা হয়েছে।";
+      showToast("HUD Reset!");
+    }
+
+    function applyHudPositions() {
+      const screen = document.getElementById("hudScreen");
+      if (!screen) return;
+
+      const sW = screen.clientWidth;
+      const sH = screen.clientHeight;
+      const topReserve = 26;
+      const op = getCurrentOpacity();
+
+      Object.keys(CLAW_HUD_PRESETS["2"]).forEach(key => {
+        const el = document.getElementById(`token-${key}`);
+        if (!el) return;
+        const pos = hudLayout[key] || DEFAULT_HUD[key];
+        const bW = el.offsetWidth || 34;
+        const bH = el.offsetHeight || 34;
+
+        const maxX = Math.max(4, sW - bW - 4);
+        const minY = topReserve;
+        const maxY = Math.max(minY + 4, sH - bH - 4);
+
+        const rawLeft = (pos.xPct / 100) * sW;
+        const rawTop = (pos.yPct / 100) * sH;
+
+        const clampedLeft = Math.max(4, Math.min(maxX, rawLeft));
+        const clampedTop = Math.max(minY, Math.min(maxY, rawTop));
+
+        el.style.left = `${clampedLeft}px`;
+        el.style.top = `${clampedTop}px`;
+        el.style.opacity = (op / 100).toFixed(2);
+      });
+
+      updateCoordReadout("fire");
+      refreshHudCodeInput();
+    }
+
+    function updateCoordReadout(key) {
+      const pos = hudLayout[key] || DEFAULT_HUD[key];
+      const labelMap = {
+        fire: "FIRE",
+        glool: "WALL",
+        jump: "JUMP",
+        crouch: "SIT"
+      };
+      document.getElementById("coordReadout").textContent =
+        `${labelMap[key] || "HUD"}: ${Math.round(pos.xPct)}%, ${Math.round(pos.yPct)}%`;
+    }
+
+    function showHudButtonTip(btn) {
+      const claw = currentData ? currentData.claw : document.getElementById("claw").value;
+      const banner = document.getElementById("hudTipBanner");
+      const pos = hudLayout[btn] || DEFAULT_HUD[btn];
+      const coordText = `[X: ${Math.round(pos.xPct)}%, Y: ${Math.round(pos.yPct)}%]`;
+
+      if (btn === "fire") {
+        const sz = getCurrentFireSize();
+        banner.textContent = `🔥 Fire Button (${sz}%) ${coordText}: নিচে ডানদিকে রাখ যাতে উপরে ড্র্যাগ করার পর্যাপ্ত জায়গা থাকে।`;
+      } else if (btn === "glool") {
+        banner.textContent =
+          claw === "4"
+            ? `🧊 Gloo Wall ${coordText}: উপরে বামে ইনডেক্স ফিঙ্গারের কাছে রাখলে ফাস্ট গ্লু ওয়াল পড়া সহজ হবে।`
+            : `🧊 Gloo Wall ${coordText}: বাম থাম্বের নাগালে নিচের দিকে রাখ যাতে মুভমেন্টের সাথে দ্রুত বসানো যায়।`;
+      } else if (btn === "jump") {
+        banner.textContent =
+          claw === "2"
+            ? `🦘 Jump ${coordText}: ফায়ার বাটনের সামান্য উপরে-বামে রাখ যাতে ড্র্যাগ করার সময় ভুল ট্যাপ না লাগে।`
+            : `🦘 Jump ${coordText}: উপরে ডান বা বাম ইনডেক্স ফিঙ্গারের কাছে রাখলে মুভমেন্ট আরও স্মুথ হবে।`;
+      } else {
+        banner.textContent = `🧎 Sit / Crouch ${coordText}: জাম্প বাটনের পাশে রাখলে সিট-আপ শট বা গ্লু ওয়াল কম্বো সহজে করা যায়।`;
+      }
+    }
+
+    function initDragAndDrop() {
+      const screen = document.getElementById("hudScreen");
+      const tokens = document.querySelectorAll(".hud-btn-token");
+
+      tokens.forEach(token => {
+        token.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          token.setPointerCapture(e.pointerId);
+          token.classList.add("dragging");
+
+          const rect = token.getBoundingClientRect();
+          const screenRect = screen.getBoundingClientRect();
+
+          activeDrag = {
+            el: token,
+            key: token.dataset.key,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top,
+            screenRect,
+            moved: false
+          };
+
+          updateCoordReadout(token.dataset.key);
+        });
+
+        token.addEventListener("pointermove", e => {
+          if (!activeDrag || activeDrag.el !== token) return;
+          activeDrag.moved = true;
+
+          const sRect = screen.getBoundingClientRect();
+          const bW = token.offsetWidth;
+          const bH = token.offsetHeight;
+          const topReserve = 26;
+
+          let newLeft = e.clientX - sRect.left - activeDrag.offsetX;
+          let newTop = e.clientY - sRect.top - activeDrag.offsetY;
+
+          newLeft = Math.max(4, Math.min(sRect.width - bW - 4, newLeft));
+          newTop = Math.max(topReserve, Math.min(sRect.height - bH - 4, newTop));
+
+          token.style.left = `${newLeft}px`;
+          token.style.top = `${newTop}px`;
+
+          hudLayout[activeDrag.key] = {
+            xPct: Math.round((newLeft / Math.max(1, sRect.width)) * 100),
+            yPct: Math.round((newTop / Math.max(1, sRect.height)) * 100)
+          };
+
+          updateCoordReadout(activeDrag.key);
+          refreshHudCodeInput();
+        });
+
+        const finishDrag = () => {
+          if (!activeDrag || activeDrag.el !== token) return;
+          const wasMoved = activeDrag.moved;
+          const key = activeDrag.key;
+          token.classList.remove("dragging");
+          activeDrag = null;
+
+          if (wasMoved) {
+            saveHudLayout();
+          }
+          showHudButtonTip(key);
+        };
+
+        token.addEventListener("pointerup", finishDrag);
+        token.addEventListener("pointercancel", finishDrag);
+      });
+
+      window.addEventListener("resize", applyHudPositions);
+    }
+
+    function toggleGyroDisplay() {
+      const enabled = document.getElementById("gyroToggle").checked;
+      const box = document.getElementById("gyroBox");
+      if (currentData) {
+        currentData.gyroEnabled = enabled;
+        box.style.display = enabled ? "block" : "none";
+      }
+    }
+
+    function selectWeapon(key, btnEl) {
+      selectedWeaponKey = key;
+      document.querySelectorAll(".weapon-tab").forEach(t => t.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderWeaponGuide();
+    }
+
+    function renderWeaponGuide() {
+      const g = WEAPON_GUIDES[selectedWeaponKey] || WEAPON_GUIDES.deagle;
+      const fireSz = getCurrentFireSize();
+      document.getElementById("weaponDetail").innerHTML = `
+        <div class="weapon-metrics">
+          <span class="w-badge">🎯 ${g.dragType}</span>
+          <span class="w-badge">📍 ${g.aimZone}</span>
+          <span class="w-badge">🔥 Fire ${fireSz}%</span>
+        </div>
+        <div style="color: #e2e8f0;">${g.tip}</div>
+      `;
+    }
+
+    function applyPreset(type, btnEl) {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      if (type === "lagfix") {
+        document.getElementById("ram").value = "4";
+        document.getElementById("hz").value = "60";
+        document.getElementById("dpi").value = "360";
+        document.getElementById("style").value = "balanced";
+        document.getElementById("screenSize").value = "medium";
+        document.getElementById("claw").value = "2";
+      } else if (type === "headshot") {
+        document.getElementById("ram").value = "6";
+        document.getElementById("hz").value = "90";
+        document.getElementById("dpi").value = "440";
+        document.getElementById("style").value = "headshot";
+        document.getElementById("screenSize").value = "medium";
+        document.getElementById("claw").value = "3";
+      } else if (type === "rush") {
+        document.getElementById("ram").value = "8";
+        document.getElementById("hz").value = "120";
+        document.getElementById("dpi").value = "480";
+        document.getElementById("style").value = "rush";
+        document.getElementById("screenSize").value = "large";
+        document.getElementById("claw").value = "4";
+      } else if (type === "classic") {
+        document.getElementById("ram").value = "6";
+        document.getElementById("hz").value = "60";
+        document.getElementById("dpi").value = "380";
+        document.getElementById("style").value = "headshot";
+        document.getElementById("screenSize").value = "medium";
+        document.getElementById("claw").value = "2";
+      }
+
+      generateSHSensy();
+      showToast("Preset Loaded!");
+    }
+
+    function resetForm() {
+      document.getElementById("deviceModel").value = "";
+      document.getElementById("ram").value = "6";
+      document.getElementById("hz").value = "90";
+      document.getElementById("dpi").value = "411";
+      document.getElementById("style").value = "headshot";
+      document.getElementById("screenSize").value = "medium";
+      document.getElementById("claw").value = "2";
+      document.getElementById("gyroToggle").checked = true;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      showToast("Form Reset!");
+    }
+
+    function generateSHSensy() {
+      const model = document.getElementById("deviceModel").value.trim() || "SH Custom Device";
+      const ram = Number(document.getElementById("ram").value);
+      const hz = Number(document.getElementById("hz").value);
+      const dpi = Number(document.getElementById("dpi").value) || 400;
+      const style = document.getElementById("style").value;
+      const screenSize = document.getElementById("screenSize").value;
+      const claw = document.getElementById("claw").value;
+      const gyroEnabled = document.getElementById("gyroToggle").checked;
+
+      let base = 176;
+      if (ram <= 4) base += 12;
+      else if (ram === 6) base += 6;
+      else if (ram >= 8) base -= 2;
+
+      if (hz === 60) base += 8;
+      else if (hz === 90) base += 3;
+      else if (hz >= 120) base -= 4;
+
+      base += Math.round((400 - dpi) / 35);
+
+      let general = base + 8;
+      let redDot = base + 2;
+      let scope2x = base - 8;
+      let scope4x = base - 20;
+      let sniper = Math.max(45, Math.round(base * 0.52));
+      let freeLook = base - 24;
+
+      let advice = "";
+
+      if (style === "headshot") {
+        general += 5;
+        redDot += 4;
+        advice = `${model} (${hz}Hz, ${dpi} DPI)-এর জন্য One-Tap Headshot সেটিং জেনারেট হয়েছে। ফায়ার বাটন মাঝারি স্পিডে সোজা বা হালকা বাঁকিয়ে উপরে ড্র্যাগ কর।`;
+      } else if (style === "rush") {
+        general += 7;
+        redDot += 2;
+        freeLook += 12;
+        advice = `ক্লোজ-রেঞ্জ মুভমেন্ট ও দ্রুত ক্যামেরা ঘোরানোর জন্য General ও Free Look বাড়ানো হয়েছে। ক্রস-হেয়ার বুক/কাঁধের লেভেলে রাখ।`;
+      } else {
+        scope2x += 4;
+        scope4x += 5;
+        advice = `মিড ও লং-রেঞ্জ কন্ট্রোলের জন্য ব্যালেন্সড সেন্সিটিভিটি সেট করা হয়েছে। স্প্রে করার সময় ২-৩ বুলেটের পর হালকা থাম।`;
+      }
+
+      const sensiList = [
+        { label: "General", value: clamp(general, 20, 200) },
+        { label: "Red Dot", value: clamp(redDot, 20, 200) },
+        { label: "2x Scope", value: clamp(scope2x, 20, 200) },
+        { label: "4x Scope", value: clamp(scope4x, 20, 200) },
+        { label: "Sniper Scope", value: clamp(sniper, 20, 150) },
+        { label: "Free Look", value: clamp(freeLook, 20, 200) }
+      ];
+
+      // Gyroscope calculations
+      const gyroList = [
+        { label: "Gyro General", value: clamp(Math.round(general * 0.78), 30, 200) },
+        { label: "Gyro Red Dot", value: clamp(Math.round(redDot * 0.72), 30, 200) },
+        { label: "Gyro 2x/4x", value: clamp(Math.round(scope2x * 0.62), 25, 180) }
+      ];
+
+      let fireSize = 48;
+      if (screenSize === "small") fireSize -= 4;
+      else if (screenSize === "large") fireSize += 4;
+
+      if (style === "headshot") fireSize -= 4;
+      else if (style === "rush") fireSize += 3;
+
+      if (claw === "3") fireSize -= 2;
+      else if (claw === "4") fireSize -= 3;
+
+      fireSize = clamp(fireSize, 36, 65);
+
+      const firePos =
+        style === "headshot"
+          ? "Bottom-Right (Low, Drag Space 35%)"
+          : style === "rush"
+          ? "Bottom-Right (Mid-Low, Fast Tap)"
+          : "Standard Right Thumb Zone";
+
+      currentData = {
+        model,
+        ram,
+        hz,
+        dpi,
+        style,
+        screenSize,
+        claw,
+        gyroEnabled,
+        sensiList,
+        gyroList,
+        fireSize,
+        firePos,
+        advice,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      renderCurrentData();
+      document.getElementById("resultBox").style.display = "block";
+      requestAnimationFrame(() => {
+        applyHudPositions();
+      });
+      document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderCurrentData() {
+      if (!currentData) return;
+
+      document.getElementById("resultTitle").textContent = `${currentData.model} — SH SENSY FF`;
+
+      const grid = document.getElementById("sensiGrid");
+      grid.innerHTML = currentData.sensiList
+        .map(item => {
+          const pct = Math.min(100, Math.round((item.value / 200) * 100));
+          return `
+            <div class="sensi-tile">
+              <div class="sensi-head">
+                <span class="sensi-name">${item.label}</span>
+                <span class="sensi-num">${item.value}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Gyro render
+      const gyroBox = document.getElementById("gyroBox");
+      if (currentData.gyroEnabled && Array.isArray(currentData.gyroList)) {
+        gyroBox.style.display = "block";
+        document.getElementById("gyroGrid").innerHTML = currentData.gyroList
+          .map(
+            g => `
+            <div class="gyro-pill">
+              <span>${g.label}</span>
+              <strong>${g.value}</strong>
+            </div>
+          `
+          )
+          .join("");
+      } else {
+        gyroBox.style.display = "none";
+      }
+
+      syncFireAndOpacityUI(currentData.fireSize, getCurrentOpacity(), currentData.claw);
+      document.getElementById("aiAdvice").textContent = currentData.advice;
+
+      renderWeaponGuide();
+      refreshHudCodeInput();
+      renderSummaryPreview();
+    }
+
+    function renderSummaryPreview() {
+      if (!currentData) return;
+      document.getElementById("cardDeviceLabel").textContent =
+        `${currentData.model} • ${currentData.hz}Hz • ${currentData.dpi} DPI`;
+
+      const gen = currentData.sensiList.find(s => s.label === "General")?.value || "--";
+      const red = currentData.sensiList.find(s => s.label === "Red Dot")?.value || "--";
+
+      document.getElementById("cardMiniStats").innerHTML = `
+        <div class="summary-stat-pill">
+          <span>GENERAL</span>
+          <strong>${gen}</strong>
+        </div>
+        <div class="summary-stat-pill">
+          <span>RED DOT</span>
+          <strong>${red}</strong>
+        </div>
+        <div class="summary-stat-pill">
+          <span>FIRE / OPACITY</span>
+          <strong>${currentData.fireSize}% • ${getCurrentOpacity()}%</strong>
+        </div>
+      `;
+    }
+
+    function buildSharePayload() {
+      if (!currentData) return null;
+      return {
+        m: currentData.model,
+        r: currentData.ram,
+        h: currentData.hz,
+        d: currentData.dpi,
+        st: currentData.style,
+        sc: currentData.screenSize,
+        cl: currentData.claw,
+        gy: currentData.gyroEnabled ? 1 : 0,
+        s: currentData.sensiList.map(i => i.value),
+        fs: currentData.fireSize,
+        fp: currentData.firePos,
+        hud: hudLayout
+      };
+    }
+
+    function generateShareLink() {
+      if (!currentData) return;
+      const payload = buildSharePayload();
+      const jsonStr = JSON.stringify(payload);
+      const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#sensy=${encodeURIComponent(encoded)}`;
+
+      const input = document.getElementById("shareLinkField");
+      input.value = shareUrl;
+      navigator.clipboard?.writeText(shareUrl);
+      showToast("Share Link Generated & Copied!");
+    }
+
+    function copyShareLinkField() {
+      const input = document.getElementById("shareLinkField");
+      if (!input.value) {
+        generateShareLink();
+        return;
+      }
+      navigator.clipboard?.writeText(input.value);
+      showToast("Share Link Copied!");
+    }
+
+    function loadFromUrlHash() {
+      const hash = window.location.hash || "";
+      if (!hash.startsWith("#sensy=")) return;
+      try {
+        const rawEncoded = decodeURIComponent(hash.slice(7));
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(rawEncoded))));
+        if (!decoded || !Array.isArray(decoded.s)) return;
+
+        const labels = ["General", "Red Dot", "2x Scope", "4x Scope", "Sniper Scope", "Free Look"];
+        const sensiList = labels.map((label, idx) => ({
+          label,
+          value: decoded.s[idx] ?? 150
+        }));
+
+        const gen = sensiList[0].value;
+        const red = sensiList[1].value;
+        const s2x = sensiList[2].value;
+
+        currentData = {
+          model: decoded.m || "Shared SH Device",
+          ram: decoded.r || 6,
+          hz: decoded.h || 90,
+          dpi: decoded.d || 411,
+          style: decoded.st || "headshot",
+          screenSize: decoded.sc || "medium",
+          claw: String(decoded.cl || "2"),
+          gyroEnabled: decoded.gy !== 0,
+          sensiList,
+          gyroList: [
+            { label: "Gyro General", value: clamp(Math.round(gen * 0.78), 30, 200) },
+            { label: "Gyro Red Dot", value: clamp(Math.round(red * 0.72), 30, 200) },
+            { label: "Gyro 2x/4x", value: clamp(Math.round(s2x * 0.62), 25, 180) }
+          ],
+          fireSize: decoded.fs || 46,
+          firePos: decoded.fp || "Bottom-Right (Low, Drag Space 35%)",
+          advice: `শেয়ার করা লিংক থেকে ${decoded.m || "Device"} প্রোফাইল লোড হয়েছে।`,
+          createdAt: "Shared"
+        };
+
+        if (decoded.hud) {
+          hudLayout = { ...DEFAULT_HUD, ...decoded.hud };
+          saveHudLayout();
+        }
+
+        document.getElementById("deviceModel").value = currentData.model;
+        document.getElementById("ram").value = currentData.ram;
+        document.getElementById("hz").value = currentData.hz;
+        document.getElementById("dpi").value = currentData.dpi;
+        document.getElementById("style").value = currentData.style;
+        document.getElementById("screenSize").value = currentData.screenSize;
+        document.getElementById("claw").value = currentData.claw;
+        document.getElementById("gyroToggle").checked = currentData.gyroEnabled;
+
+        renderCurrentData();
+        document.getElementById("resultBox").style.display = "block";
+        requestAnimationFrame(applyHudPositions);
+        showToast("Shared Setup Loaded!");
+      } catch (e) {
+        console.warn("Invalid share hash:", e);
+      }
+    }
+
+    function exportSummaryPng() {
+      if (!currentData) return;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 480;
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 720, 480);
+      bgGrad.addColorStop(0, "#0c1324");
+      bgGrad.addColorStop(0.55, "#131d36");
+      bgGrad.addColorStop(1, "#080c17");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 720, 480);
+
+      const topBar = ctx.createLinearGradient(0, 0, 720, 0);
+      topBar.addColorStop(0, "#ff3b5c");
+      topBar.addColorStop(0.5, "#00f0ff");
+      topBar.addColorStop(1, "#ffb800");
+      ctx.fillStyle = topBar;
+      ctx.fillRect(0, 0, 720, 8);
+
+      ctx.fillStyle = "#00f0ff";
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText("SH SENSY FF v6.0 • AI SENSITIVITY, GYRO & HUD CARD", 32, 42);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText(currentData.model, 32, 78);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 14.5px sans-serif";
+      ctx.fillText(
+        `${currentData.ram}GB RAM  •  ${currentData.hz}Hz  •  ${currentData.dpi} DPI  •  ${currentData.claw}-Finger Claw`,
+        32,
+        106
+      );
+
+      currentData.sensiList.forEach((item, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const x = 32 + col * 224;
+        const y = 132 + row * 102;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+        ctx.beginPath();
+        ctx.roundRect(x, y, 208, 86, 14);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 13px sans-serif";
+        ctx.fillText(item.label.toUpperCase(), x + 16, y + 28);
+
+        ctx.fillStyle = "#00f0ff";
+        ctx.font = "bold 30px sans-serif";
+        ctx.fillText(String(item.value), x + 16, y + 66);
+      });
+
+      ctx.fillStyle = "rgba(255, 184, 0, 0.1)";
+      ctx.beginPath();
+      ctx.roundRect(32, 354, 656, 86, 14);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 184, 0, 0.35)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffb800";
+      ctx.font = "bold 15px sans-serif";
+      const gyroSummary =
+        currentData.gyroEnabled && currentData.gyroList
+          ? `  |  Gyro Gen: ${currentData.gyroList[0].value}`
+          : "";
+      ctx.fillText(
+        `Fire: ${currentData.fireSize}%  •  Opacity: ${getCurrentOpacity()}%${gyroSummary}`,
+        50,
+        386
+      );
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 12px monospace";
+      ctx.fillText(`HUD Code: ${buildHudCode()}`, 50, 414);
+
+      ctx.fillStyle = "#ff7a45";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("SH AI STUDIO", 668, 400);
+      ctx.textAlign = "left";
+
+      const link = document.createElement("a");
+      const safeName = currentData.model.toLowerCase().replace(/[^a-z0-9]+/g, "_") || "sh_sensy_ff";
+      link.download = `${safeName}_sensy_v6_card.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+
+      showToast("Summary Card PNG Downloaded!");
+    }
+
+    function copyAllSetup() {
+      if (!currentData) return;
+      const syncId = document.getElementById("syncIdInput")?.value || "SH_DEFAULT_SYNC";
+      const lines = [
+        `⚡ SH SENSY FF v6.0 — ${currentData.model} (Sync ID: ${syncId})`,
+        `📱 Spec: ${currentData.ram}GB RAM | ${currentData.hz}Hz | ${currentData.dpi} DPI | ${currentData.claw}-Finger`,
+        "--- SENSITIVITY ---",
+        ...currentData.sensiList.map(i => `${i.label}: ${i.value}`)
+      ];
+
+      if (currentData.gyroEnabled && currentData.gyroList) {
+        lines.push("--- GYROSCOPE ---");
+        currentData.gyroList.forEach(g => lines.push(`${g.label}: ${g.value}`));
+      }
+
+      lines.push("--- HUD & FIRE BUTTON ---");
+      lines.push(`Fire Size: ${currentData.fireSize}% | Opacity: ${getCurrentOpacity()}%`);
+      lines.push(`HUD Code: ${buildHudCode()}`);
+
+      navigator.clipboard?.writeText(lines.join("\n"));
+      showToast("Full Setup Copied!");
+    }
+
+    function getSavedProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function mergeCloudProfiles(cloudList) {
+      const local = getSavedProfiles();
+      const map = new Map();
+      [...cloudList, ...local].forEach(item => {
+        if (item && item.id) map.set(item.id, item);
+      });
+      const merged = Array.from(map.values())
+        .sort((a, b) => (b.id || 0) - (a.id || 0))
+        .slice(0, 15);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      renderSavedProfiles();
+    }
+
+    async function saveProfile() {
+      if (!currentData) return;
+      const syncId = (document.getElementById("syncIdInput")?.value || "SH_DEFAULT_SYNC").trim();
+      const entry = {
+        id: Date.now(),
+        syncId,
+        ...currentData,
+        hudCode: buildHudCode(),
+        hudSnapshot: JSON.parse(JSON.stringify(hudLayout))
+      };
+
+      const profiles = getSavedProfiles();
+      profiles.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles.slice(0, 15)));
+      renderSavedProfiles();
+
+      if (typeof window.pushProfileToCloud === "function") {
+        const synced = await window.pushProfileToCloud(entry);
+        if (synced) {
+          showToast(`Saved & Cloud Synced (${syncId})!`);
+          return;
+        }
+      }
+      showToast("Saved Locally!");
+    }
+
+    function loadProfile(id) {
+      const profiles = getSavedProfiles();
+      const found = profiles.find(p => p.id === id);
+      if (!found) return;
+      currentData = found;
+      if (found.syncId) {
+        document.getElementById("syncIdInput").value = found.syncId;
+      }
+      if (found.hudSnapshot) {
+        hudLayout = { ...DEFAULT_HUD, ...found.hudSnapshot };
+        saveHudLayout();
+      }
+      document.getElementById("deviceModel").value = found.model;
+      document.getElementById("ram").value = found.ram;
+      document.getElementById("hz").value = found.hz;
+      document.getElementById("dpi").value = found.dpi;
+      document.getElementById("style").value = found.style;
+      document.getElementById("screenSize").value = found.screenSize;
+      document.getElementById("claw").value = found.claw;
+      document.getElementById("gyroToggle").checked = found.gyroEnabled !== false;
+
+      renderCurrentData();
+      document.getElementById("resultBox").style.display = "block";
+      requestAnimationFrame(applyHudPositions);
+      showToast("Profile & HUD Loaded!");
+    }
+
+    async function deleteProfile(id) {
+      const updated = getSavedProfiles().filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      renderSavedProfiles();
+      if (typeof window.deleteProfileFromCloud === "function") {
+        await window.deleteProfileFromCloud(id);
+      }
+      showToast("Profile Removed!");
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: "SH SENSY FF",
+        version: "6.0",
+        exportedAt: new Date().toISOString(),
+        hudLayout,
+        profiles: getSavedProfiles()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SH_SENSY_FF_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON Exported!");
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.hudLayout) {
+            hudLayout = { ...DEFAULT_HUD, ...parsed.hudLayout };
+            saveHudLayout();
+            applyHudPositions();
+          }
+          if (Array.isArray(parsed.profiles)) {
+            mergeCloudProfiles(parsed.profiles);
+          }
+          showToast("Backup Restored Successfully!");
+        } catch {
+          showToast("Invalid Backup JSON file!");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function renderSavedProfiles() {
+      const list = document.getElementById("savedList");
+      const count = document.getElementById("savedCount");
+      const profiles = getSavedProfiles();
+
+      count.textContent = `${profiles.length} saved`;
+
+      if (!profiles.length) {
+        list.innerHTML = `<div class="empty-state">এখনো কোনো প্রোফাইল সেভ করা হয়নি। জেনারেট করে "Save" চাপ।</div>`;
+        return;
+      }
+
+      list.innerHTML = profiles
+        .map(p => {
+          const gen = p.sensiList.find(s => s.label === "General")?.value || "--";
+          return `
+            <div class="saved-item">
+              <div class="saved-meta">
+                <strong>${p.model}</strong>
+                <span>Gen ${gen} • Fire ${p.fireSize}% • ID: ${p.syncId || "Local"} (${p.createdAt || ""})</span>
+              </div>
+              <div class="saved-actions">
+                <button class="btn-sm btn-load" onclick="loadProfile(${p.id})">Load</button>
+                <button class="btn-sm btn-del" onclick="deleteProfile(${p.id})">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    initDragAndDrop();
+    renderSavedProfiles();
+    refreshHudCodeInput();
+    loadFromUrlHash();
+  </script>
+</body>
+</html>

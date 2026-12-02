@@ -1,0 +1,9 @@
+{
+  "name": "SH SENSY FF v6.0",
+  "short_name": "SH SENSY FF",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#ff3b5c",
+  "description": "Pro AI Sensitivity, Gyroscope, Weapon Guide, Custom HUD Code & Backup Studio"
+}
